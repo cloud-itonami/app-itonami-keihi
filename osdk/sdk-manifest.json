@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-keihi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKeihi",
+  "ontologySha256": "e3c828d357ff9e00c93689c4110bf9cf6df8f5e2dfcf81bb3737c7f535ca67fb",
+  "ontologyMetadataSha256": "efa808ac6abfadfe4c7b94d976a5f0e71f0a20a83f013ee350df8c66a437580b",
+  "sdkTreeSha256": "42f920521c287e10d213b680b7c4c7d54d9734ce5a09c9a9cb8f9e71e26afbba",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d2eeb0f78ff0d399b10f597d8ec74c6de91375aa9cc34bb181a4e8fe8b2302cd"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "643709e8ab028987b8c86f1fde543b29d6db15352319e890bd429042423b7871"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1e44abcc6f58aa9b45850080a3c8f41ea4cbfe9b7bafb4e6f531da805fc48fa4"
+    },
+    {
+      "path": "sdk/ontology/actions/amendExpenseClaim.ts",
+      "sha256": "2d31eb71d3cfad8a3551bff4a886c576172de0a23c1e05a24b3cbc6afbb2e327"
+    },
+    {
+      "path": "sdk/ontology/actions/disburseApprovedClaim.ts",
+      "sha256": "dbaf9e6634891a3d38918afc62fa19d2eb86077636307038511e6d33a425ca6f"
+    },
+    {
+      "path": "sdk/ontology/actions/governorAdjudicateClaim.ts",
+      "sha256": "abdf63e3e6b1aa5db43237e4f1fe93805719e4ff35d09b6fdaa364aa536a1559"
+    },
+    {
+      "path": "sdk/ontology/actions/rejectExpenseClaim.ts",
+      "sha256": "3664005d69d869d8338ae80f67080ee0d560f410b93592b5f47dee40638f6427"
+    },
+    {
+      "path": "sdk/ontology/actions/submitExpenseClaim.ts",
+      "sha256": "ba183e9d2a122ab31bd031e55259cdb2f3625cd75f1b15b288cdcb8fcb3a2809"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "f6a8dceafc3cab98cf22eb209575933ecf61b14e77730938ee0a90980a1af1b5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "29755b9d583076b732374cc997233d90c3199ebb387cff70b27e817283547a2a"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "c521ff1b33b7bd394bc50752465197301d10e8064828bc00a869de6cd1ecec0f"
+    },
+    {
+      "path": "sdk/ontology/objects/ExpenseClaim.ts",
+      "sha256": "dc11f1c3f2868ba3213155741be3f39310b215d974fdc50f26d39e3b0b092a28"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorVerdict.ts",
+      "sha256": "8206f27efa6fd2cffdd199e6f7872bdc82ee0edbca1e38fb2ad857de4072b950"
+    },
+    {
+      "path": "sdk/ontology/objects/ReceiptRecord.ts",
+      "sha256": "ba8f7b9bc66dfe41c1ee7faa3ec1bb251ce4c334f4b2f38763dc47046d0b901d"
+    },
+    {
+      "path": "sdk/ontology/objects/ShiwakeHandoff.ts",
+      "sha256": "336051868399beec4015178299fec2103a5be24f41d9baf4c0a0218ffaf73000"
+    },
+    {
+      "path": "sdk/ontology/objects/TaxStatuteProvision.ts",
+      "sha256": "cd1a7fd0e902bfa7f7dc6d9b2d0018e138b7dcf313f9355bfc05837e6320e539"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

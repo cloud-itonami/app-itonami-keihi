@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-keihi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.keihiexpensereimbursement.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-keihi")
+  (:iri-base "https://itonami.cloud/ns/keihi-expense-reimbursement#")
+
+  (class :keihi-expense-reimbursement/ExpenseClaim
+    (:extends [:kotoba/Resource])
+    (:implements [:keihi-expense-reimbursement/DomainGovernedArtifact])
+    (:primary-key :keihi-expense-reimbursement/claimId)
+    (:required [:keihi-expense-reimbursement/claimId :keihi-expense-reimbursement/submitterId :keihi-expense-reimbursement/proposedAmount :keihi-expense-reimbursement/claimDate :keihi-expense-reimbursement/status :keihi-expense-reimbursement/isAmended])
+    (:invariant "No ExpenseClaim may transition to approved or disbursed status without a corresponding GovernorVerdict with decision 'approve' or 'commit'.")
+    (:meaning "Enforces that the advisor may only propose; it cannot unilaterally approve or commit any claim."))
+
+  (class :keihi-expense-reimbursement/ReceiptRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:keihi-expense-reimbursement/DomainGovernedArtifact])
+    (:primary-key :keihi-expense-reimbursement/receiptId)
+    (:required [:keihi-expense-reimbursement/receiptId :keihi-expense-reimbursement/vendorName :keihi-expense-reimbursement/receiptDate :keihi-expense-reimbursement/totalAmount :keihi-expense-reimbursement/isTaxInclusive :keihi-expense-reimbursement/preservationStatus :keihi-expense-reimbursement/claimId])
+    (:invariant "The actorId of a GovernorVerdict must never equal the actorId of the advisor that produced the proposal for the same claim.")
+    (:meaning "Guarantees the governor is a separate system from the advisor, able to refuse any proposal."))
+
+  (class :keihi-expense-reimbursement/GovernorVerdict
+    (:extends [:kotoba/Resource])
+    (:implements [:keihi-expense-reimbursement/DomainGovernedArtifact])
+    (:primary-key :keihi-expense-reimbursement/verdictId)
+    (:required [:keihi-expense-reimbursement/verdictId :keihi-expense-reimbursement/decision :keihi-expense-reimbursement/rationale :keihi-expense-reimbursement/verdictTimestamp :keihi-expense-reimbursement/statutesCited :keihi-expense-reimbursement/isFinal :keihi-expense-reimbursement/claimId])
+    (:invariant "Once an AuditLedgerEntry has isImmutable set to true, no subsequent mutation of that entry's fields is permitted.")
+    (:meaning "Ensures the audit ledger is append-only and tamper-evident."))
+
+  (class :keihi-expense-reimbursement/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:keihi-expense-reimbursement/DomainGovernedArtifact])
+    (:primary-key :keihi-expense-reimbursement/ledgerEntryId)
+    (:required [:keihi-expense-reimbursement/ledgerEntryId :keihi-expense-reimbursement/eventType :keihi-expense-reimbursement/eventTimestamp :keihi-expense-reimbursement/actorId :keihi-expense-reimbursement/payloadHash :keihi-expense-reimbursement/isImmutable :keihi-expense-reimbursement/claimId])
+    (:invariant "A TaxStatuteProvision linked to a GovernorVerdict must have reviewMethod equal to 'read-from-source' and a non-null retrievedVia field.")
+    (:meaning "Requires that every statute provision cited in a verdict has been retrieved from an authoritative source."))
+
+  (class :keihi-expense-reimbursement/TaxStatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:keihi-expense-reimbursement/DomainGovernedArtifact])
+    (:primary-key :keihi-expense-reimbursement/provisionId)
+    (:required [:keihi-expense-reimbursement/provisionId :keihi-expense-reimbursement/lawId :keihi-expense-reimbursement/provisionText :keihi-expense-reimbursement/retrievedVia :keihi-expense-reimbursement/retrievedAt :keihi-expense-reimbursement/reviewMethod :keihi-expense-reimbursement/verdictId])
+    (:invariant "A ReceiptRecord attached to an ExpenseClaim must have preservationStatus equal to 'compliant' before the claim may be approved.")
+    (:meaning "Enforces electronic books and records preservation requirements under 電子帳簿保存法."))
+
+  (class :keihi-expense-reimbursement/ShiwakeHandoff
+    (:extends [:kotoba/Resource])
+    (:implements [:keihi-expense-reimbursement/DomainGovernedArtifact])
+    (:primary-key :keihi-expense-reimbursement/handoffId)
+    (:required [:keihi-expense-reimbursement/handoffId :keihi-expense-reimbursement/fromActor :keihi-expense-reimbursement/toActor :keihi-expense-reimbursement/handoffTimestamp :keihi-expense-reimbursement/reason :keihi-expense-reimbursement/isRouted :keihi-expense-reimbursement/claimId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of a claim being handed off between actors in the keihi pipeline."))
+
+  (relation :keihi-expense-reimbursement/claimHasReceipt
+    (:from :keihi-expense-reimbursement/ExpenseClaim)
+    (:to :keihi-expense-reimbursement/ReceiptRecord)
+    (:foreign-key :keihi-expense-reimbursement/claimId))
+
+  (relation :keihi-expense-reimbursement/claimHasVerdict
+    (:from :keihi-expense-reimbursement/ExpenseClaim)
+    (:to :keihi-expense-reimbursement/GovernorVerdict)
+    (:foreign-key :keihi-expense-reimbursement/claimId))
+
+  (relation :keihi-expense-reimbursement/verdictCitesProvision
+    (:from :keihi-expense-reimbursement/GovernorVerdict)
+    (:to :keihi-expense-reimbursement/TaxStatuteProvision)
+    (:foreign-key :keihi-expense-reimbursement/verdictId))
+
+  (relation :keihi-expense-reimbursement/claimHasLedgerEntries
+    (:from :keihi-expense-reimbursement/ExpenseClaim)
+    (:to :keihi-expense-reimbursement/AuditLedgerEntry)
+    (:foreign-key :keihi-expense-reimbursement/claimId))
+
+  (relation :keihi-expense-reimbursement/claimHasHandoff
+    (:from :keihi-expense-reimbursement/ExpenseClaim)
+    (:to :keihi-expense-reimbursement/ShiwakeHandoff)
+    (:foreign-key :keihi-expense-reimbursement/claimId))
+
+  (action :keihi-expense-reimbursement/submit-expense-claim
+    (:target :keihi-expense-reimbursement/ExpenseClaim)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new expense claim from a receipt, transitioning it to submitted state and recording the initial ledger entry."))
+
+  (action :keihi-expense-reimbursement/amend-expense-claim
+    (:target :keihi-expense-reimbursement/ExpenseClaim)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Amends an existing submitted claim, updating the proposed amount and appending an amendment ledger entry."))
+
+  (action :keihi-expense-reimbursement/governor-adjudicate-claim
+    (:target :keihi-expense-reimbursement/GovernorVerdict)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the governor against a submitted claim, re-evaluating all cited statutes and producing a commit, approve, or HOLD verdict."))
+
+  (action :keihi-expense-reimbursement/disburse-approved-claim
+    (:target :keihi-expense-reimbursement/ExpenseClaim)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes payment for a claim that has received a final approve verdict from the governor."))
+
+  (action :keihi-expense-reimbursement/reject-expense-claim
+    (:target :keihi-expense-reimbursement/ExpenseClaim)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Rejects a claim at submission or during review, recording the rejection in the audit ledger."))
+
+)
