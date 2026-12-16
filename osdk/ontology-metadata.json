@@ -2,8 +2,8 @@
   "actionTypes": {
     "amend-expense-claim": {
       "apiName": "amend-expense-claim",
-      "description": "Amends an existing submitted claim, updating the proposed amount and appending an amendment ledger entry.",
-      "displayName": "経費修正 (Amend Expense Claim)",
+      "description": "Adjusts the proposed amount or receipts on a submitted claim before governor adjudication.",
+      "displayName": "Amend Expense Claim",
       "operations": [
         {
           "objectTypeApiName": "ExpenseClaim",
@@ -11,21 +11,30 @@
         }
       ],
       "parameters": {
-        "claimDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ClaimDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "claimId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClaimId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "claimStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "claimantName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimantName",
           "required": true,
           "typeClasses": []
         },
@@ -38,12 +47,30 @@
           "required": true,
           "typeClasses": []
         },
+        "disbursedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DisbursedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -109,12 +136,21 @@
             }
           }
         },
-        "isAmended": {
+        "governorHold": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAmended",
+          "displayName": "GovernorHold",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -127,22 +163,22 @@
           "required": true,
           "typeClasses": []
         },
-        "status": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "submitterId": {
+        "submittedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "SubmitterId",
-          "required": true,
+          "displayName": "SubmittedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,8 +205,8 @@
     },
     "disburse-approved-claim": {
       "apiName": "disburse-approved-claim",
-      "description": "Executes payment for a claim that has received a final approve verdict from the governor.",
-      "displayName": "支出実行 (Disburse Approved Claim)",
+      "description": "Pays out the governor-approved amount for a claim that has passed adjudication.",
+      "displayName": "Disburse Approved Claim",
       "operations": [
         {
           "objectTypeApiName": "ExpenseClaim",
@@ -178,21 +214,30 @@
         }
       ],
       "parameters": {
-        "claimDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ClaimDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "claimId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClaimId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "claimStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "claimantName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimantName",
           "required": true,
           "typeClasses": []
         },
@@ -205,12 +250,30 @@
           "required": true,
           "typeClasses": []
         },
+        "disbursedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DisbursedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -276,12 +339,21 @@
             }
           }
         },
-        "isAmended": {
+        "governorHold": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAmended",
+          "displayName": "GovernorHold",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -294,22 +366,22 @@
           "required": true,
           "typeClasses": []
         },
-        "status": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "submitterId": {
+        "submittedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "SubmitterId",
-          "required": true,
+          "displayName": "SubmittedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,8 +408,8 @@
     },
     "governor-adjudicate-claim": {
       "apiName": "governor-adjudicate-claim",
-      "description": "Runs the governor against a submitted claim, re-evaluating all cited statutes and producing a commit, approve, or HOLD verdict.",
-      "displayName": "裁定実行 (Governor Adjudication)",
+      "description": "Re-runs the cited statutes independently and produces a COMMIT, APPROVE, or HOLD verdict for a claim.",
+      "displayName": "Governor Adjudicate Claim",
       "operations": [
         {
           "objectTypeApiName": "GovernorVerdict",
@@ -345,12 +417,30 @@
         }
       ],
       "parameters": {
-        "claimId": {
+        "adjudicatedAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AdjudicatedAmount",
+          "required": true,
+          "typeClasses": []
+        },
+        "adjudicatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AdjudicatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClaimId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -363,21 +453,21 @@
           "required": true,
           "typeClasses": []
         },
-        "decision": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Decision",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -443,31 +533,31 @@
             }
           }
         },
-        "isFinal": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsFinal",
-          "required": false,
-          "typeClasses": []
-        },
-        "rationale": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Rationale",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statuteCitations": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatuteCitations",
           "required": true,
-          "typeClasses": []
-        },
-        "statutesCited": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StatutesCited",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -488,21 +578,12 @@
           "required": true,
           "typeClasses": []
         },
-        "verdictId": {
+        "verdictOutcome": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VerdictId",
-          "required": true,
-          "typeClasses": []
-        },
-        "verdictTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "VerdictTimestamp",
+          "displayName": "VerdictOutcome",
           "required": true,
           "typeClasses": []
         }
@@ -512,8 +593,8 @@
     },
     "reject-expense-claim": {
       "apiName": "reject-expense-claim",
-      "description": "Rejects a claim at submission or during review, recording the rejection in the audit ledger.",
-      "displayName": "却下 (Reject Expense Claim)",
+      "description": "Marks a claim as rejected when documentation is insufficient to support the proposed figure.",
+      "displayName": "Reject Expense Claim",
       "operations": [
         {
           "objectTypeApiName": "ExpenseClaim",
@@ -521,21 +602,30 @@
         }
       ],
       "parameters": {
-        "claimDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ClaimDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "claimId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClaimId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "claimStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "claimantName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimantName",
           "required": true,
           "typeClasses": []
         },
@@ -548,12 +638,30 @@
           "required": true,
           "typeClasses": []
         },
+        "disbursedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DisbursedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -619,12 +727,21 @@
             }
           }
         },
-        "isAmended": {
+        "governorHold": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAmended",
+          "displayName": "GovernorHold",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -637,22 +754,22 @@
           "required": true,
           "typeClasses": []
         },
-        "status": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "submitterId": {
+        "submittedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "SubmitterId",
-          "required": true,
+          "displayName": "SubmittedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -679,8 +796,8 @@
     },
     "submit-expense-claim": {
       "apiName": "submit-expense-claim",
-      "description": "Creates a new expense claim from a receipt, transitioning it to submitted state and recording the initial ledger entry.",
-      "displayName": "経費申請提出 (Submit Expense Claim)",
+      "description": "Creates a new expense claim from a worker's proposed amount and attached receipts, entering the advisor proposal path.",
+      "displayName": "Submit Expense Claim",
       "operations": [
         {
           "objectTypeApiName": "ExpenseClaim",
@@ -688,21 +805,30 @@
         }
       ],
       "parameters": {
-        "claimDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ClaimDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "claimId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClaimId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "claimStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "claimantName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimantName",
           "required": true,
           "typeClasses": []
         },
@@ -715,12 +841,30 @@
           "required": true,
           "typeClasses": []
         },
+        "disbursedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DisbursedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -786,12 +930,21 @@
             }
           }
         },
-        "isAmended": {
+        "governorHold": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAmended",
+          "displayName": "GovernorHold",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -804,22 +957,22 @@
           "required": true,
           "typeClasses": []
         },
-        "status": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "submitterId": {
+        "submittedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "SubmitterId",
-          "required": true,
+          "displayName": "SubmittedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -847,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-keihi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AuditLedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,11 +1111,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "claim",
+          "apiName": "ledgerEntries",
           "cardinality": "ONE",
-          "displayName": "claim",
-          "foreignKeyPropertyApiName": "claimId",
-          "linkTypeRid": "ri.ExpenseClaim.claim-has-ledger-entries.AuditLedgerEntry",
+          "displayName": "ledgerEntries",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ExpenseClaim.claim-ledger-entries.AuditLedgerEntry",
           "objectTypeApiName": "ExpenseClaim",
           "status": "ACTIVE"
         }
@@ -979,15 +1124,15 @@
         "aliases": [],
         "apiName": "AuditLedgerEntry",
         "datasources": [],
-        "description": "An append-only ledger record capturing every state transition in the claim lifecycle.",
-        "displayName": "監査台帳 (Audit Ledger Entry)",
+        "description": "An append-only record of a governance event, immutable once written, providing financial transparency.",
+        "displayName": "Audit Ledger Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "ledgerEntryId",
+        "primaryKey": "entityId",
         "properties": {
           "actorId": {
             "dataType": {
@@ -1001,12 +1146,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "claimId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClaimId",
-            "rid": "ri.AuditLedgerEntry.claimId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AuditLedgerEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1037,12 +1182,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventTimestamp": {
+          "entityId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "EventTimestamp",
-            "rid": "ri.AuditLedgerEntry.eventTimestamp",
+            "displayName": "EntityId",
+            "rid": "ri.AuditLedgerEntry.entityId",
             "status": {
               "type": "active"
             },
@@ -1085,36 +1230,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isImmutable": {
+          "immutable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsImmutable",
-            "rid": "ri.AuditLedgerEntry.isImmutable",
+            "displayName": "Immutable",
+            "rid": "ri.AuditLedgerEntry.immutable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ledgerEntryId": {
+          "occurredAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "LedgerEntryId",
-            "rid": "ri.AuditLedgerEntry.ledgerEntryId",
+            "displayName": "OccurredAt",
+            "rid": "ri.AuditLedgerEntry.occurredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PayloadHash",
-            "rid": "ri.AuditLedgerEntry.payloadHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AuditLedgerEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AuditLedgerEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1148,14 +1305,14 @@
         },
         "rid": "ri.AuditLedgerEntry",
         "status": "ACTIVE",
-        "titleProperty": "ledgerEntryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ExpenseClaim": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1164,35 +1321,53 @@
       },
       "linkTypes": [
         {
-          "apiName": "receiptRecords",
+          "apiName": "claimRecord",
           "cardinality": "MANY",
-          "displayName": "receiptRecords",
+          "displayName": "claimRecord",
           "linkTypeRid": "ri.ExpenseClaim.claim-has-receipt.ReceiptRecord",
           "objectTypeApiName": "ReceiptRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "verdicts",
+          "apiName": "claimRecordViaClaimAdjudicatedBy",
           "cardinality": "MANY",
-          "displayName": "verdicts",
-          "linkTypeRid": "ri.ExpenseClaim.claim-has-verdict.GovernorVerdict",
+          "displayName": "claimRecordViaClaimAdjudicatedBy",
+          "linkTypeRid": "ri.ExpenseClaim.claim-adjudicated-by.GovernorVerdict",
           "objectTypeApiName": "GovernorVerdict",
           "status": "ACTIVE"
         },
         {
-          "apiName": "ledgerEntries",
+          "apiName": "claimRecordViaClaimLedgerEntries",
           "cardinality": "MANY",
-          "displayName": "ledgerEntries",
-          "linkTypeRid": "ri.ExpenseClaim.claim-has-ledger-entries.AuditLedgerEntry",
+          "displayName": "claimRecordViaClaimLedgerEntries",
+          "linkTypeRid": "ri.ExpenseClaim.claim-ledger-entries.AuditLedgerEntry",
           "objectTypeApiName": "AuditLedgerEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "handoffRecords",
+          "apiName": "claimRecordViaClaimHandedOffVia",
           "cardinality": "MANY",
-          "displayName": "handoffRecords",
-          "linkTypeRid": "ri.ExpenseClaim.claim-has-handoff.ShiwakeHandoff",
+          "displayName": "claimRecordViaClaimHandedOffVia",
+          "linkTypeRid": "ri.ExpenseClaim.claim-handed-off-via.ShiwakeHandoff",
           "objectTypeApiName": "ShiwakeHandoff",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.keihi-expense-reimbursement-to-repository-anchor.ExpenseClaim",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.keihi-expense-reimbursement-to-canonical-parent.ExpenseClaim",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1200,34 +1375,46 @@
         "aliases": [],
         "apiName": "ExpenseClaim",
         "datasources": [],
-        "description": "A reimbursement claim submitted by a worker, carrying receipt references and a proposed amount.",
-        "displayName": "経費申請 (Expense Claim)",
+        "description": "A reimbursement request submitted by a worker, carrying the proposed amount and its supporting receipts.",
+        "displayName": "Expense Claim",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "claimId",
+        "primaryKey": "entityId",
         "properties": {
-          "claimDate": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ClaimDate",
-            "rid": "ri.ExpenseClaim.claimDate",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExpenseClaim.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "claimId": {
+          "claimStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClaimId",
-            "rid": "ri.ExpenseClaim.claimId",
+            "displayName": "ClaimStatus",
+            "rid": "ri.ExpenseClaim.claimStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "claimantName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClaimantName",
+            "rid": "ri.ExpenseClaim.claimantName",
             "status": {
               "type": "active"
             },
@@ -1246,12 +1433,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "disbursedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DisbursedAt",
+            "rid": "ri.ExpenseClaim.disbursedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ExpenseClaim.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ExpenseClaim.entityId",
             "status": {
               "type": "active"
             },
@@ -1282,12 +1493,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAmended": {
+          "governorHold": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAmended",
-            "rid": "ri.ExpenseClaim.isAmended",
+            "displayName": "GovernorHold",
+            "rid": "ri.ExpenseClaim.governorHold",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExpenseClaim.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1306,24 +1529,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.ExpenseClaim.status",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExpenseClaim.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "submitterId": {
+          "submittedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "SubmitterId",
-            "rid": "ri.ExpenseClaim.submitterId",
+            "displayName": "SubmittedAt",
+            "rid": "ri.ExpenseClaim.submittedAt",
             "status": {
               "type": "active"
             },
@@ -1357,14 +1580,14 @@
         },
         "rid": "ri.ExpenseClaim",
         "status": "ACTIVE",
-        "titleProperty": "claimId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "GovernorVerdict": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1373,18 +1596,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "claim",
+          "apiName": "governorVerdicts",
           "cardinality": "ONE",
-          "displayName": "claim",
-          "foreignKeyPropertyApiName": "claimId",
-          "linkTypeRid": "ri.ExpenseClaim.claim-has-verdict.GovernorVerdict",
+          "displayName": "governorVerdicts",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ExpenseClaim.claim-adjudicated-by.GovernorVerdict",
           "objectTypeApiName": "ExpenseClaim",
           "status": "ACTIVE"
         },
         {
-          "apiName": "citedProvisions",
+          "apiName": "verdictRecord",
           "cardinality": "MANY",
-          "displayName": "citedProvisions",
+          "displayName": "verdictRecord",
           "linkTypeRid": "ri.GovernorVerdict.verdict-cites-provision.TaxStatuteProvision",
           "objectTypeApiName": "TaxStatuteProvision",
           "status": "ACTIVE"
@@ -1394,22 +1617,46 @@
         "aliases": [],
         "apiName": "GovernorVerdict",
         "datasources": [],
-        "description": "The independent governor's decision on a claim — commit, approve, or hold — re-running applicable statutes.",
-        "displayName": "裁定 (Governor Verdict)",
+        "description": "The independent governor's adjudication of a claim, produced by re-running the cited statutes rather than trusting the advisor's proposal.",
+        "displayName": "Governor Verdict",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "verdictId",
+        "primaryKey": "entityId",
         "properties": {
-          "claimId": {
+          "adjudicatedAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AdjudicatedAmount",
+            "rid": "ri.GovernorVerdict.adjudicatedAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "adjudicatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AdjudicatedAt",
+            "rid": "ri.GovernorVerdict.adjudicatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClaimId",
-            "rid": "ri.GovernorVerdict.claimId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernorVerdict.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1428,24 +1675,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decision": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Decision",
-            "rid": "ri.GovernorVerdict.decision",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GovernorVerdict.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.GovernorVerdict.entityId",
             "status": {
               "type": "active"
             },
@@ -1476,36 +1723,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFinal": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsFinal",
-            "rid": "ri.GovernorVerdict.isFinal",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernorVerdict.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rationale": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Rationale",
-            "rid": "ri.GovernorVerdict.rationale",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernorVerdict.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "statutesCited": {
+          "statuteCitations": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StatutesCited",
-            "rid": "ri.GovernorVerdict.statutesCited",
+            "displayName": "StatuteCitations",
+            "rid": "ri.GovernorVerdict.statuteCitations",
             "status": {
               "type": "active"
             },
@@ -1536,24 +1783,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verdictId": {
+          "verdictOutcome": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VerdictId",
-            "rid": "ri.GovernorVerdict.verdictId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verdictTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerdictTimestamp",
-            "rid": "ri.GovernorVerdict.verdictTimestamp",
+            "displayName": "VerdictOutcome",
+            "rid": "ri.GovernorVerdict.verdictOutcome",
             "status": {
               "type": "active"
             },
@@ -1563,14 +1798,14 @@
         },
         "rid": "ri.GovernorVerdict",
         "status": "ACTIVE",
-        "titleProperty": "verdictId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ReceiptRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1579,10 +1814,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "claim",
+          "apiName": "receiptRecords",
           "cardinality": "ONE",
-          "displayName": "claim",
-          "foreignKeyPropertyApiName": "claimId",
+          "displayName": "receiptRecords",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ExpenseClaim.claim-has-receipt.ReceiptRecord",
           "objectTypeApiName": "ExpenseClaim",
           "status": "ACTIVE"
@@ -1592,22 +1827,22 @@
         "aliases": [],
         "apiName": "ReceiptRecord",
         "datasources": [],
-        "description": "An electronic receipt attached to a claim, validated against the Electronic Books and Records Preservation Act.",
-        "displayName": "領収書 (Receipt Record)",
+        "description": "A single documentary receipt attached to a claim, used by the governor to verify that no figure exceeds what the documents support.",
+        "displayName": "Receipt Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "receiptId",
+        "primaryKey": "entityId",
         "properties": {
-          "claimId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClaimId",
-            "rid": "ri.ReceiptRecord.claimId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReceiptRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1626,12 +1861,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "documentDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DocumentDigest",
+            "rid": "ri.ReceiptRecord.documentDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ReceiptRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ReceiptRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1662,24 +1921,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isTaxInclusive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsTaxInclusive",
-            "rid": "ri.ReceiptRecord.isTaxInclusive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReceiptRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "preservationStatus": {
+          "receiptAmount": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "PreservationStatus",
-            "rid": "ri.ReceiptRecord.preservationStatus",
+            "displayName": "ReceiptAmount",
+            "rid": "ri.ReceiptRecord.receiptAmount",
             "status": {
               "type": "active"
             },
@@ -1698,24 +1957,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receiptId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReceiptId",
-            "rid": "ri.ReceiptRecord.receiptId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "TotalAmount",
-            "rid": "ri.ReceiptRecord.totalAmount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReceiptRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1761,14 +2008,14 @@
         },
         "rid": "ri.ReceiptRecord",
         "status": "ACTIVE",
-        "titleProperty": "receiptId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ShiwakeHandoff": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1777,11 +2024,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "claim",
+          "apiName": "handoffRecords",
           "cardinality": "ONE",
-          "displayName": "claim",
-          "foreignKeyPropertyApiName": "claimId",
-          "linkTypeRid": "ri.ExpenseClaim.claim-has-handoff.ShiwakeHandoff",
+          "displayName": "handoffRecords",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ExpenseClaim.claim-handed-off-via.ShiwakeHandoff",
           "objectTypeApiName": "ExpenseClaim",
           "status": "ACTIVE"
         }
@@ -1790,22 +2037,22 @@
         "aliases": [],
         "apiName": "ShiwakeHandoff",
         "datasources": [],
-        "description": "A record of a claim being handed off between actors in the keihi pipeline.",
-        "displayName": "私話引継 (Shiwake Handoff Record)",
+        "description": "A governed handoff record transferring a claim between the advisor and the independent governor system.",
+        "displayName": "Shiwake Handoff",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "handoffId",
+        "primaryKey": "entityId",
         "properties": {
-          "claimId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClaimId",
-            "rid": "ri.ShiwakeHandoff.claimId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShiwakeHandoff.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1836,24 +2083,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.ShiwakeHandoff.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.ShiwakeHandoff.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fromActor": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FromActor",
-            "rid": "ri.ShiwakeHandoff.fromActor",
+            "displayName": "ExecutionMode",
+            "rid": "ri.ShiwakeHandoff.executionMode",
             "status": {
               "type": "active"
             },
@@ -1872,60 +2119,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handoffId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HandoffId",
-            "rid": "ri.ShiwakeHandoff.handoffId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "handoffTimestamp": {
+          "handoffAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "HandoffTimestamp",
-            "rid": "ri.ShiwakeHandoff.handoffTimestamp",
+            "displayName": "HandoffAt",
+            "rid": "ri.ShiwakeHandoff.handoffAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRouted": {
+          "handoffComplete": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRouted",
-            "rid": "ri.ShiwakeHandoff.isRouted",
+            "displayName": "HandoffComplete",
+            "rid": "ri.ShiwakeHandoff.handoffComplete",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reason": {
+          "handoffRoute": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Reason",
-            "rid": "ri.ShiwakeHandoff.reason",
+            "displayName": "HandoffRoute",
+            "rid": "ri.ShiwakeHandoff.handoffRoute",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "toActor": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ToActor",
-            "rid": "ri.ShiwakeHandoff.toActor",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShiwakeHandoff.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShiwakeHandoff.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1959,14 +2206,14 @@
         },
         "rid": "ri.ShiwakeHandoff",
         "status": "ACTIVE",
-        "titleProperty": "handoffId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TaxStatuteProvision": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1975,10 +2222,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "verdict",
+          "apiName": "statuteProvisions",
           "cardinality": "ONE",
-          "displayName": "verdict",
-          "foreignKeyPropertyApiName": "verdictId",
+          "displayName": "statuteProvisions",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.GovernorVerdict.verdict-cites-provision.TaxStatuteProvision",
           "objectTypeApiName": "GovernorVerdict",
           "status": "ACTIVE"
@@ -1988,16 +2235,28 @@
         "aliases": [],
         "apiName": "TaxStatuteProvision",
         "datasources": [],
-        "description": "A specific provision from Japanese tax law enforced by the governor, with provenance of retrieval.",
-        "displayName": "税法条文 (Tax Statute Provision)",
+        "description": "A single provision of Japanese tax law, established by reading from source rather than cited from an unopened URL.",
+        "displayName": "Tax Statute Provision",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "provisionId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TaxStatuteProvision.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2016,6 +2275,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TaxStatuteProvision.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TaxStatuteProvision.entityId",
             "status": {
               "type": "active"
             },
@@ -2058,12 +2329,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provisionId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProvisionId",
-            "rid": "ri.TaxStatuteProvision.provisionId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TaxStatuteProvision.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2076,6 +2347,18 @@
             },
             "displayName": "ProvisionText",
             "rid": "ri.TaxStatuteProvision.provisionText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TaxStatuteProvision.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2141,13 +2424,70 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdictId": {
+          }
+        },
+        "rid": "ri.TaxStatuteProvision",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "keihiExpenseReimbursementGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "keihiExpenseReimbursementGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.keihi-expense-reimbursement-to-repository-anchor.ExpenseClaim",
+          "objectTypeApiName": "ExpenseClaim",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VerdictId",
-            "rid": "ri.TaxStatuteProvision.verdictId",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2155,59 +2495,112 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.TaxStatuteProvision",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "provisionId"
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "keihiExpenseReimbursementDomainItems",
+          "cardinality": "MANY",
+          "displayName": "keihiExpenseReimbursementDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.keihi-expense-reimbursement-to-canonical-parent.ExpenseClaim",
+          "objectTypeApiName": "ExpenseClaim",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKeihi",
-    "description": "Governed expense-reimbursement ontology where an advisor proposes claims and an independent governor approves or holds them against Japanese tax statutes.",
+    "description": "Governed expense-reimbursement ontology where an advisor may only propose and an independent governor may refuse, backed by an append-only audit ledger and statute-cited tax provisions.",
     "displayName": "Keihi Expense Reimbursement Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-keihi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

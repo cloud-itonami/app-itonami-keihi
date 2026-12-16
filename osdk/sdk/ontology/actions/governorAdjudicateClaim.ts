@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace governorAdjudicateClaim {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    claimId: {
-      displayName: 'ClaimId';
+    adjudicatedAmount: {
+      displayName: 'AdjudicatedAmount';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    adjudicatedAt: {
+      displayName: 'AdjudicatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,17 +35,17 @@ export namespace governorAdjudicateClaim {
       nullable: false;
       type: 'timestamp';
     };
-    decision: {
-      displayName: 'Decision';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,22 +59,22 @@ export namespace governorAdjudicateClaim {
       nullable: false;
       type: 'string';
     };
-    isFinal: {
-      displayName: 'IsFinal';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    rationale: {
-      displayName: 'Rationale';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    statutesCited: {
-      displayName: 'StatutesCited';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    statuteCitations: {
+      displayName: 'StatuteCitations';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -77,55 +89,51 @@ export namespace governorAdjudicateClaim {
       nullable: false;
       type: 'string';
     };
-    verdictId: {
-      displayName: 'VerdictId';
+    verdictOutcome: {
+      displayName: 'VerdictOutcome';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    verdictTimestamp: {
-      displayName: 'VerdictTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
   };
 
   /**
-   * Runs the governor against a submitted claim, re-evaluating all cited statutes and producing a commit, approve, or HOLD verdict.
+   * Re-runs the cited statutes independently and produces a COMMIT, APPROVE, or HOLD verdict for a claim.
    */
   export interface Params {
-    readonly claimId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly adjudicatedAmount: ActionParam.PrimitiveType<'double'>;
+
+    readonly adjudicatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decision: ActionParam.PrimitiveType<'string'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFinal?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly rationale: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly statutesCited?: ActionParam.PrimitiveType<'string'> | null;
+    readonly statuteCitations: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verdictId: ActionParam.PrimitiveType<'string'>;
-
-    readonly verdictTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly verdictOutcome: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs the governor against a submitted claim, re-evaluating all cited statutes and producing a commit, approve, or HOLD verdict.
+     * Re-runs the cited statutes independently and produces a COMMIT, APPROVE, or HOLD verdict for a claim.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: governorAdjudicateClaim.Params,
@@ -140,31 +148,32 @@ export namespace governorAdjudicateClaim {
 }
 
 /**
- * Runs the governor against a submitted claim, re-evaluating all cited statutes and producing a commit, approve, or HOLD verdict.
+ * Re-runs the cited statutes independently and produces a COMMIT, APPROVE, or HOLD verdict for a claim.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [claimId]
+ * @param {ActionParam.PrimitiveType<"double">} adjudicatedAmount
+ * @param {ActionParam.PrimitiveType<"timestamp">} [adjudicatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} decision
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isFinal]
- * @param {ActionParam.PrimitiveType<"string">} rationale
- * @param {ActionParam.PrimitiveType<"string">} [statutesCited]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statuteCitations
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} verdictId
- * @param {ActionParam.PrimitiveType<"timestamp">} verdictTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} verdictOutcome
  */
 export interface governorAdjudicateClaim extends ActionDefinition<governorAdjudicateClaim.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'governorAdjudicateClaim';
-    description: 'Runs the governor against a submitted claim, re-evaluating all cited statutes and producing a commit, approve, or HOLD verdict.';
-    displayName: '裁定実行 (Governor Adjudication)';
+    description: 'Re-runs the cited statutes independently and produces a COMMIT, APPROVE, or HOLD verdict for a claim.';
+    displayName: 'Governor Adjudicate Claim';
     modifiedEntities: {
       GovernorVerdict: {
         created: true;
