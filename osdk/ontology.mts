@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-keihi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objExpenseClaim = defineObject({
   apiName: "ExpenseClaim",
-  displayName: "経費申請 (Expense Claim)",
-  pluralDisplayName: "経費申請 (Expense Claim)s",
-  description: "A reimbursement claim submitted by a worker, carrying receipt references and a proposed amount.",
-  primaryKeyPropertyApiName: "claimId",
-  titlePropertyApiName: "claimId",
+  displayName: "Expense Claim",
+  pluralDisplayName: "Expense Claims",
+  description: "A reimbursement request submitted by a worker, carrying the proposed amount and its supporting receipts.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    claimId: str(),
-    submitterId: str(),
+    entityId: str(),
+    claimantName: str(),
     proposedAmount: dbl(),
-    claimDate: ts(),
-    status: str(),
-    isAmended: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    claimStatus: str(),
+    submittedAt: ts(),
+    disbursedAt: ts(),
+    governorHold: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -106,24 +154,25 @@ export const objExpenseClaim = defineObject({
 
 export const objReceiptRecord = defineObject({
   apiName: "ReceiptRecord",
-  displayName: "領収書 (Receipt Record)",
-  pluralDisplayName: "領収書 (Receipt Record)s",
-  description: "An electronic receipt attached to a claim, validated against the Electronic Books and Records Preservation Act.",
-  primaryKeyPropertyApiName: "receiptId",
-  titlePropertyApiName: "receiptId",
+  displayName: "Receipt Record",
+  pluralDisplayName: "Receipt Records",
+  description: "A single documentary receipt attached to a claim, used by the governor to verify that no figure exceeds what the documents support.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    receiptId: str(),
+    entityId: str(),
     vendorName: str(),
+    receiptAmount: dbl(),
     receiptDate: ts(),
-    totalAmount: dbl(),
-    isTaxInclusive: bool(),
-    preservationStatus: str(),
-    claimId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    documentDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,24 +180,25 @@ export const objReceiptRecord = defineObject({
 
 export const objGovernorVerdict = defineObject({
   apiName: "GovernorVerdict",
-  displayName: "裁定 (Governor Verdict)",
-  pluralDisplayName: "裁定 (Governor Verdict)s",
-  description: "The independent governor's decision on a claim — commit, approve, or hold — re-running applicable statutes.",
-  primaryKeyPropertyApiName: "verdictId",
-  titlePropertyApiName: "verdictId",
+  displayName: "Governor Verdict",
+  pluralDisplayName: "Governor Verdicts",
+  description: "The independent governor's adjudication of a claim, produced by re-running the cited statutes rather than trusting the advisor's proposal.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    verdictId: str(),
-    decision: str(),
-    rationale: str(),
-    verdictTimestamp: ts(),
-    statutesCited: str(),
-    isFinal: bool(),
-    claimId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    verdictOutcome: str(),
+    adjudicatedAmount: dbl(),
+    statuteCitations: str(),
+    adjudicatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,24 +206,25 @@ export const objGovernorVerdict = defineObject({
 
 export const objAuditLedgerEntry = defineObject({
   apiName: "AuditLedgerEntry",
-  displayName: "監査台帳 (Audit Ledger Entry)",
-  pluralDisplayName: "監査台帳 (Audit Ledger Entry)s",
-  description: "An append-only ledger record capturing every state transition in the claim lifecycle.",
-  primaryKeyPropertyApiName: "ledgerEntryId",
-  titlePropertyApiName: "ledgerEntryId",
+  displayName: "Audit Ledger Entry",
+  pluralDisplayName: "Audit Ledger Entrys",
+  description: "An append-only record of a governance event, immutable once written, providing financial transparency.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    ledgerEntryId: str(),
+    entityId: str(),
     eventType: str(),
-    eventTimestamp: ts(),
     actorId: str(),
-    payloadHash: str(),
-    isImmutable: bool(),
-    claimId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    occurredAt: ts(),
+    immutable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,24 +232,26 @@ export const objAuditLedgerEntry = defineObject({
 
 export const objTaxStatuteProvision = defineObject({
   apiName: "TaxStatuteProvision",
-  displayName: "税法条文 (Tax Statute Provision)",
-  pluralDisplayName: "税法条文 (Tax Statute Provision)s",
-  description: "A specific provision from Japanese tax law enforced by the governor, with provenance of retrieval.",
-  primaryKeyPropertyApiName: "provisionId",
-  titlePropertyApiName: "provisionId",
+  displayName: "Tax Statute Provision",
+  pluralDisplayName: "Tax Statute Provisions",
+  description: "A single provision of Japanese tax law, established by reading from source rather than cited from an unopened URL.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    provisionId: str(),
+    entityId: str(),
     lawId: str(),
     provisionText: str(),
+    reviewMethod: str(),
     retrievedVia: str(),
     retrievedAt: ts(),
-    reviewMethod: str(),
-    verdictId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,24 +259,24 @@ export const objTaxStatuteProvision = defineObject({
 
 export const objShiwakeHandoff = defineObject({
   apiName: "ShiwakeHandoff",
-  displayName: "私話引継 (Shiwake Handoff Record)",
-  pluralDisplayName: "私話引継 (Shiwake Handoff Record)s",
-  description: "A record of a claim being handed off between actors in the keihi pipeline.",
-  primaryKeyPropertyApiName: "handoffId",
-  titlePropertyApiName: "handoffId",
+  displayName: "Shiwake Handoff",
+  pluralDisplayName: "Shiwake Handoffs",
+  description: "A governed handoff record transferring a claim between the advisor and the independent governor system.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    handoffId: str(),
-    fromActor: str(),
-    toActor: str(),
-    handoffTimestamp: ts(),
-    reason: str(),
-    isRouted: bool(),
-    claimId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    handoffRoute: str(),
+    handoffAt: ts(),
+    handoffComplete: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -234,45 +287,45 @@ export const linkClaimHasReceipt = defineLink({
   one: {
     object: objExpenseClaim,
     metadata: {
-      apiName: "receiptRecords",
-      displayName: "receiptRecords",
-      pluralDisplayName: "receiptRecords",
+      apiName: "claimRecord",
+      displayName: "claimRecord",
+      pluralDisplayName: "claimRecord",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objReceiptRecord,
     metadata: {
-      apiName: "claim",
-      displayName: "claim",
-      pluralDisplayName: "claim",
+      apiName: "receiptRecords",
+      displayName: "receiptRecords",
+      pluralDisplayName: "receiptRecords",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "claimId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkClaimHasVerdict = defineLink({
-  apiName: "claimHasVerdict",
+export const linkClaimAdjudicatedBy = defineLink({
+  apiName: "claimAdjudicatedBy",
   one: {
     object: objExpenseClaim,
     metadata: {
-      apiName: "verdicts",
-      displayName: "verdicts",
-      pluralDisplayName: "verdicts",
+      apiName: "claimRecordViaClaimAdjudicatedBy",
+      displayName: "claimRecordViaClaimAdjudicatedBy",
+      pluralDisplayName: "claimRecordViaClaimAdjudicatedBy",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objGovernorVerdict,
     metadata: {
-      apiName: "claim",
-      displayName: "claim",
-      pluralDisplayName: "claim",
+      apiName: "governorVerdicts",
+      displayName: "governorVerdicts",
+      pluralDisplayName: "governorVerdicts",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "claimId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkVerdictCitesProvision = defineLink({
@@ -280,28 +333,37 @@ export const linkVerdictCitesProvision = defineLink({
   one: {
     object: objGovernorVerdict,
     metadata: {
-      apiName: "citedProvisions",
-      displayName: "citedProvisions",
-      pluralDisplayName: "citedProvisions",
+      apiName: "verdictRecord",
+      displayName: "verdictRecord",
+      pluralDisplayName: "verdictRecord",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objTaxStatuteProvision,
     metadata: {
-      apiName: "verdict",
-      displayName: "verdict",
-      pluralDisplayName: "verdict",
+      apiName: "statuteProvisions",
+      displayName: "statuteProvisions",
+      pluralDisplayName: "statuteProvisions",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "verdictId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkClaimHasLedgerEntries = defineLink({
-  apiName: "claimHasLedgerEntries",
+export const linkClaimLedgerEntries = defineLink({
+  apiName: "claimLedgerEntries",
   one: {
     object: objExpenseClaim,
+    metadata: {
+      apiName: "claimRecordViaClaimLedgerEntries",
+      displayName: "claimRecordViaClaimLedgerEntries",
+      pluralDisplayName: "claimRecordViaClaimLedgerEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAuditLedgerEntry,
     metadata: {
       apiName: "ledgerEntries",
       displayName: "ledgerEntries",
@@ -309,22 +371,22 @@ export const linkClaimHasLedgerEntries = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objAuditLedgerEntry,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkClaimHandedOffVia = defineLink({
+  apiName: "claimHandedOffVia",
+  one: {
+    object: objExpenseClaim,
     metadata: {
-      apiName: "claim",
-      displayName: "claim",
-      pluralDisplayName: "claim",
+      apiName: "claimRecordViaClaimHandedOffVia",
+      displayName: "claimRecordViaClaimHandedOffVia",
+      pluralDisplayName: "claimRecordViaClaimHandedOffVia",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "claimId",
-});
-
-export const linkClaimHasHandoff = defineLink({
-  apiName: "claimHasHandoff",
-  one: {
-    object: objExpenseClaim,
+  toMany: {
+    object: objShiwakeHandoff,
     metadata: {
       apiName: "handoffRecords",
       displayName: "handoffRecords",
@@ -332,29 +394,66 @@ export const linkClaimHasHandoff = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objShiwakeHandoff,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "keihiExpenseReimbursementToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "claim",
-      displayName: "claim",
-      pluralDisplayName: "claim",
+      apiName: "keihiExpenseReimbursementGovernedRecords",
+      displayName: "keihiExpenseReimbursementGovernedRecords",
+      pluralDisplayName: "keihiExpenseReimbursementGovernedRecords",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "claimId",
+  toMany: {
+    object: objExpenseClaim,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "keihiExpenseReimbursementToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "keihiExpenseReimbursementDomainItems",
+      displayName: "keihiExpenseReimbursementDomainItems",
+      pluralDisplayName: "keihiExpenseReimbursementDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objExpenseClaim,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionSubmitExpenseClaim = defineCreateObjectAction({
   objectType: objExpenseClaim,
   apiName: "submit-expense-claim",
-  displayName: "経費申請提出 (Submit Expense Claim)",
-  description: "Creates a new expense claim from a receipt, transitioning it to submitted state and recording the initial ledger entry.",
+  displayName: "Submit Expense Claim",
+  description: "Creates a new expense claim from a worker's proposed amount and attached receipts, entering the advisor proposal path.",
   status: "active",
   parameterConfiguration: {
-    claimId: reqStr(),
-    submitterId: reqStr(),
+    entityId: reqStr(),
+    claimantName: reqStr(),
     proposedAmount: reqDbl(),
-    claimDate: reqTs(),
+    claimStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -366,52 +465,14 @@ export const actionSubmitExpenseClaim = defineCreateObjectAction({
 export const actionAmendExpenseClaim = defineCreateObjectAction({
   objectType: objExpenseClaim,
   apiName: "amend-expense-claim",
-  displayName: "経費修正 (Amend Expense Claim)",
-  description: "Amends an existing submitted claim, updating the proposed amount and appending an amendment ledger entry.",
+  displayName: "Amend Expense Claim",
+  description: "Adjusts the proposed amount or receipts on a submitted claim before governor adjudication.",
   status: "active",
   parameterConfiguration: {
-    claimId: reqStr(),
-    submitterId: reqStr(),
+    entityId: reqStr(),
+    claimantName: reqStr(),
     proposedAmount: reqDbl(),
-    claimDate: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionGovernorAdjudicateClaim = defineCreateObjectAction({
-  objectType: objGovernorVerdict,
-  apiName: "governor-adjudicate-claim",
-  displayName: "裁定実行 (Governor Adjudication)",
-  description: "Runs the governor against a submitted claim, re-evaluating all cited statutes and producing a commit, approve, or HOLD verdict.",
-  status: "active",
-  parameterConfiguration: {
-    verdictId: reqStr(),
-    decision: reqStr(),
-    rationale: reqStr(),
-    verdictTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDisburseApprovedClaim = defineCreateObjectAction({
-  objectType: objExpenseClaim,
-  apiName: "disburse-approved-claim",
-  displayName: "支出実行 (Disburse Approved Claim)",
-  description: "Executes payment for a claim that has received a final approve verdict from the governor.",
-  status: "active",
-  parameterConfiguration: {
-    claimId: reqStr(),
-    submitterId: reqStr(),
-    proposedAmount: reqDbl(),
-    claimDate: reqTs(),
+    claimStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -423,14 +484,52 @@ export const actionDisburseApprovedClaim = defineCreateObjectAction({
 export const actionRejectExpenseClaim = defineCreateObjectAction({
   objectType: objExpenseClaim,
   apiName: "reject-expense-claim",
-  displayName: "却下 (Reject Expense Claim)",
-  description: "Rejects a claim at submission or during review, recording the rejection in the audit ledger.",
+  displayName: "Reject Expense Claim",
+  description: "Marks a claim as rejected when documentation is insufficient to support the proposed figure.",
   status: "active",
   parameterConfiguration: {
-    claimId: reqStr(),
-    submitterId: reqStr(),
+    entityId: reqStr(),
+    claimantName: reqStr(),
     proposedAmount: reqDbl(),
-    claimDate: reqTs(),
+    claimStatus: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionGovernorAdjudicateClaim = defineCreateObjectAction({
+  objectType: objGovernorVerdict,
+  apiName: "governor-adjudicate-claim",
+  displayName: "Governor Adjudicate Claim",
+  description: "Re-runs the cited statutes independently and produces a COMMIT, APPROVE, or HOLD verdict for a claim.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    verdictOutcome: reqStr(),
+    adjudicatedAmount: reqDbl(),
+    statuteCitations: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDisburseApprovedClaim = defineCreateObjectAction({
+  objectType: objExpenseClaim,
+  apiName: "disburse-approved-claim",
+  displayName: "Disburse Approved Claim",
+  description: "Pays out the governor-approved amount for a claim that has passed adjudication.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    claimantName: reqStr(),
+    proposedAmount: reqDbl(),
+    claimStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

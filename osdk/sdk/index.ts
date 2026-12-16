@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AuditLedgerEntry,
   ExpenseClaim,
+  RepositoryAnchor,
   GovernorVerdict,
+  SekaiShushuDomain,
   ReceiptRecord,
   ShiwakeHandoff,
   TaxStatuteProvision,

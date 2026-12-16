@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace amendExpenseClaim {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    claimDate: {
-      displayName: 'ClaimDate';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    claimantName: {
+      displayName: 'ClaimantName';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    claimId: {
-      displayName: 'ClaimId';
+    claimStatus: {
+      displayName: 'ClaimStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -29,11 +35,23 @@ export namespace amendExpenseClaim {
       nullable: false;
       type: 'timestamp';
     };
+    disbursedAt: {
+      displayName: 'DisbursedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,11 +65,17 @@ export namespace amendExpenseClaim {
       nullable: false;
       type: 'string';
     };
-    isAmended: {
-      displayName: 'IsAmended';
+    governorHold: {
+      displayName: 'GovernorHold';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     proposedAmount: {
       displayName: 'ProposedAmount';
@@ -59,17 +83,17 @@ export namespace amendExpenseClaim {
       nullable: false;
       type: 'double';
     };
-    status: {
-      displayName: 'Status';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    submitterId: {
-      displayName: 'SubmitterId';
+    submittedAt: {
+      displayName: 'SubmittedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +110,36 @@ export namespace amendExpenseClaim {
   };
 
   /**
-   * Amends an existing submitted claim, updating the proposed amount and appending an amendment ledger entry.
+   * Adjusts the proposed amount or receipts on a submitted claim before governor adjudication.
    */
   export interface Params {
-    readonly claimDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly claimId: ActionParam.PrimitiveType<'string'>;
+    readonly claimantName: ActionParam.PrimitiveType<'string'>;
+
+    readonly claimStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly disbursedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAmended?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly governorHold?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly proposedAmount: ActionParam.PrimitiveType<'double'>;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submitterId: ActionParam.PrimitiveType<'string'>;
+    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace amendExpenseClaim {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Amends an existing submitted claim, updating the proposed amount and appending an amendment ledger entry.
+     * Adjusts the proposed amount or receipts on a submitted claim before governor adjudication.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: amendExpenseClaim.Params,
@@ -132,30 +164,34 @@ export namespace amendExpenseClaim {
 }
 
 /**
- * Amends an existing submitted claim, updating the proposed amount and appending an amendment ledger entry.
+ * Adjusts the proposed amount or receipts on a submitted claim before governor adjudication.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} claimDate
- * @param {ActionParam.PrimitiveType<"string">} claimId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} claimantName
+ * @param {ActionParam.PrimitiveType<"string">} claimStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [disbursedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAmended]
+ * @param {ActionParam.PrimitiveType<"boolean">} [governorHold]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} proposedAmount
- * @param {ActionParam.PrimitiveType<"string">} [status]
- * @param {ActionParam.PrimitiveType<"string">} submitterId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface amendExpenseClaim extends ActionDefinition<amendExpenseClaim.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'amendExpenseClaim';
-    description: 'Amends an existing submitted claim, updating the proposed amount and appending an amendment ledger entry.';
-    displayName: '経費修正 (Amend Expense Claim)';
+    description: 'Adjusts the proposed amount or receipts on a submitted claim before governor adjudication.';
+    displayName: 'Amend Expense Claim';
     modifiedEntities: {
       ExpenseClaim: {
         created: true;

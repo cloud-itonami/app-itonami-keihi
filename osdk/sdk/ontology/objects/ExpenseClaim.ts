@@ -5,6 +5,8 @@ import type { ReceiptRecord } from './ReceiptRecord.js';
 import type { GovernorVerdict } from './GovernorVerdict.js';
 import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
 import type { ShiwakeHandoff } from './ShiwakeHandoff.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,39 +22,51 @@ import type {
 
 export namespace ExpenseClaim {
   export type PropertyKeys =
-    | 'claimDate'
-    | 'claimId'
+    | 'canonicalTargetId'
+    | 'claimantName'
+    | 'claimStatus'
     | 'createdAt'
+    | 'disbursedAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAmended'
+    | 'governorHold'
+    | 'ontologyVerificationState'
     | 'proposedAmount'
-    | 'status'
-    | 'submitterId'
+    | 'repositoryAnchorId'
+    | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly handoffRecords: ShiwakeHandoff.ObjectSet;
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
-    readonly receiptRecords: ReceiptRecord.ObjectSet;
-    readonly verdicts: GovernorVerdict.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly claimRecord: ReceiptRecord.ObjectSet;
+    readonly claimRecordViaClaimAdjudicatedBy: GovernorVerdict.ObjectSet;
+    readonly claimRecordViaClaimHandedOffVia: ShiwakeHandoff.ObjectSet;
+    readonly claimRecordViaClaimLedgerEntries: AuditLedgerEntry.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClaimId'
+     *   display name: 'ClaimantName'
      */
-    readonly claimId: $PropType['string'];
+    readonly claimantName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClaimStatus'
+     */
+    readonly claimStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +76,21 @@ export namespace ExpenseClaim {
     /**
      *   property status: active
      *
+     *   display name: 'DisbursedAt'
+     */
+    readonly disbursedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,9 +106,15 @@ export namespace ExpenseClaim {
     /**
      *   property status: active
      *
-     *   display name: 'IsAmended'
+     *   display name: 'GovernorHold'
      */
-    readonly isAmended: $PropType['boolean'] | undefined;
+    readonly governorHold: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,15 +124,15 @@ export namespace ExpenseClaim {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmitterId'
+     *   display name: 'SubmittedAt'
      */
-    readonly submitterId: $PropType['string'] | undefined;
+    readonly submittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -134,17 +166,17 @@ export interface ExpenseClaim extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ExpenseClaim';
-  primaryKeyApiName: 'claimId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ExpenseClaim.ObjectSet;
     props: ExpenseClaim.Props;
     linksType: ExpenseClaim.Links;
     strictProps: ExpenseClaim.StrictProps;
-    requiredProps: 'claimId';
+    requiredProps: 'entityId';
     apiName: 'ExpenseClaim';
-    description: 'A reimbursement claim submitted by a worker, carrying receipt references and a proposed amount.';
-    displayName: '経費申請 (Expense Claim)';
+    description: 'A reimbursement request submitted by a worker, carrying the proposed amount and its supporting receipts.';
+    displayName: 'Expense Claim';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,33 +184,41 @@ export interface ExpenseClaim extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      handoffRecords: $ObjectMetadata.Link<ShiwakeHandoff, true>;
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      receiptRecords: $ObjectMetadata.Link<ReceiptRecord, true>;
-      verdicts: $ObjectMetadata.Link<GovernorVerdict, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      claimRecord: $ObjectMetadata.Link<ReceiptRecord, true>;
+      claimRecordViaClaimAdjudicatedBy: $ObjectMetadata.Link<GovernorVerdict, true>;
+      claimRecordViaClaimHandedOffVia: $ObjectMetadata.Link<ShiwakeHandoff, true>;
+      claimRecordViaClaimLedgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'claimId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimDate'
+       *   display name: 'CanonicalTargetId'
        */
-      claimDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClaimId'
+       *   display name: 'ClaimantName'
        */
-      claimId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      claimantName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClaimStatus'
+       */
+      claimStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,9 +228,21 @@ export interface ExpenseClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DisbursedAt'
+       */
+      disbursedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,9 +258,15 @@ export interface ExpenseClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAmended'
+       *   display name: 'GovernorHold'
        */
-      isAmended: $PropertyDef<'boolean', 'nullable', 'single'>;
+      governorHold: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,15 +276,15 @@ export interface ExpenseClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmitterId'
+       *   display name: 'SubmittedAt'
        */
-      submitterId: $PropertyDef<'string', 'nullable', 'single'>;
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,7 +300,7 @@ export interface ExpenseClaim extends $ObjectTypeDefinition {
     };
     rid: 'ri.ExpenseClaim';
     status: 'ACTIVE';
-    titleProperty: 'claimId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -252,7 +310,7 @@ export const ExpenseClaim = {
   type: 'object',
   apiName: 'ExpenseClaim',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'claimId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ExpenseClaim',

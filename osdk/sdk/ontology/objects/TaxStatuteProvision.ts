@@ -17,25 +17,33 @@ import type {
 
 export namespace TaxStatuteProvision {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'lawId'
-    | 'provisionId'
+    | 'ontologyVerificationState'
     | 'provisionText'
+    | 'repositoryAnchorId'
     | 'retrievedAt'
     | 'retrievedVia'
     | 'reviewMethod'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verdictId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly verdict: $SingleLinkAccessor<GovernorVerdict>;
+    readonly statuteProvisions: $SingleLinkAccessor<GovernorVerdict>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,6 +56,12 @@ export namespace TaxStatuteProvision {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,15 +83,21 @@ export namespace TaxStatuteProvision {
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly provisionId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProvisionText'
      */
     readonly provisionText: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,12 +128,6 @@ export namespace TaxStatuteProvision {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerdictId'
-     */
-    readonly verdictId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -135,17 +149,17 @@ export interface TaxStatuteProvision extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TaxStatuteProvision';
-  primaryKeyApiName: 'provisionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TaxStatuteProvision.ObjectSet;
     props: TaxStatuteProvision.Props;
     linksType: TaxStatuteProvision.Links;
     strictProps: TaxStatuteProvision.StrictProps;
-    requiredProps: 'provisionId';
+    requiredProps: 'entityId';
     apiName: 'TaxStatuteProvision';
-    description: 'A specific provision from Japanese tax law enforced by the governor, with provenance of retrieval.';
-    displayName: '税法条文 (Tax Statute Provision)';
+    description: 'A single provision of Japanese tax law, established by reading from source rather than cited from an unopened URL.';
+    displayName: 'Tax Statute Provision';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +167,24 @@ export interface TaxStatuteProvision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      verdict: $ObjectMetadata.Link<GovernorVerdict, false>;
+      statuteProvisions: $ObjectMetadata.Link<GovernorVerdict, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'provisionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,6 +197,12 @@ export interface TaxStatuteProvision extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,15 +224,21 @@ export interface TaxStatuteProvision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionId'
+       *   display name: 'OntologyVerificationState'
        */
-      provisionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProvisionText'
        */
       provisionText: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,16 +269,10 @@ export interface TaxStatuteProvision extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerdictId'
-       */
-      verdictId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.TaxStatuteProvision';
     status: 'ACTIVE';
-    titleProperty: 'provisionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const TaxStatuteProvision = {
   type: 'object',
   apiName: 'TaxStatuteProvision',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'provisionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TaxStatuteProvision',

@@ -17,31 +17,32 @@ import type {
 
 export namespace ReceiptRecord {
   export type PropertyKeys =
-    | 'claimId'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'documentDigest'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isTaxInclusive'
-    | 'preservationStatus'
+    | 'ontologyVerificationState'
+    | 'receiptAmount'
     | 'receiptDate'
-    | 'receiptId'
-    | 'totalAmount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'vendorName';
 
   export interface Links {
-    readonly claim: $SingleLinkAccessor<ExpenseClaim>;
+    readonly receiptRecords: $SingleLinkAccessor<ExpenseClaim>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +52,21 @@ export namespace ReceiptRecord {
     /**
      *   property status: active
      *
+     *   display name: 'DocumentDigest'
+     */
+    readonly documentDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,15 +82,15 @@ export namespace ReceiptRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsTaxInclusive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isTaxInclusive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PreservationStatus'
+     *   display name: 'ReceiptAmount'
      */
-    readonly preservationStatus: $PropType['string'] | undefined;
+    readonly receiptAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -87,15 +100,9 @@ export namespace ReceiptRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly receiptId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalAmount'
-     */
-    readonly totalAmount: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,17 +142,17 @@ export interface ReceiptRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ReceiptRecord';
-  primaryKeyApiName: 'receiptId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ReceiptRecord.ObjectSet;
     props: ReceiptRecord.Props;
     linksType: ReceiptRecord.Links;
     strictProps: ReceiptRecord.StrictProps;
-    requiredProps: 'receiptId';
+    requiredProps: 'entityId';
     apiName: 'ReceiptRecord';
-    description: 'An electronic receipt attached to a claim, validated against the Electronic Books and Records Preservation Act.';
-    displayName: '領収書 (Receipt Record)';
+    description: 'A single documentary receipt attached to a claim, used by the governor to verify that no figure exceeds what the documents support.';
+    displayName: 'Receipt Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface ReceiptRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      claim: $ObjectMetadata.Link<ExpenseClaim, false>;
+      receiptRecords: $ObjectMetadata.Link<ExpenseClaim, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'receiptId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimId'
+       *   display name: 'CanonicalTargetId'
        */
-      claimId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +187,21 @@ export interface ReceiptRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DocumentDigest'
+       */
+      documentDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,15 +217,15 @@ export interface ReceiptRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTaxInclusive'
+       *   display name: 'OntologyVerificationState'
        */
-      isTaxInclusive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PreservationStatus'
+       *   display name: 'ReceiptAmount'
        */
-      preservationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +235,9 @@ export interface ReceiptRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptId'
+       *   display name: 'RepositoryAnchorId'
        */
-      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalAmount'
-       */
-      totalAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +259,7 @@ export interface ReceiptRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.ReceiptRecord';
     status: 'ACTIVE';
-    titleProperty: 'receiptId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +269,7 @@ export const ReceiptRecord = {
   type: 'object',
   apiName: 'ReceiptRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'receiptId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ReceiptRecord',

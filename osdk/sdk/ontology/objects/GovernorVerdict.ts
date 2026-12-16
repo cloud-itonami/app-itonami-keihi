@@ -18,32 +18,45 @@ import type {
 
 export namespace GovernorVerdict {
   export type PropertyKeys =
-    | 'claimId'
+    | 'adjudicatedAmount'
+    | 'adjudicatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decision'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFinal'
-    | 'rationale'
-    | 'statutesCited'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statuteCitations'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verdictId'
-    | 'verdictTimestamp';
+    | 'verdictOutcome';
 
   export interface Links {
-    readonly citedProvisions: TaxStatuteProvision.ObjectSet;
-    readonly claim: $SingleLinkAccessor<ExpenseClaim>;
+    readonly governorVerdicts: $SingleLinkAccessor<ExpenseClaim>;
+    readonly verdictRecord: TaxStatuteProvision.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimId'
+     *   display name: 'AdjudicatedAmount'
      */
-    readonly claimId: $PropType['string'] | undefined;
+    readonly adjudicatedAmount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AdjudicatedAt'
+     */
+    readonly adjudicatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +66,15 @@ export namespace GovernorVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'Decision'
-     */
-    readonly decision: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,21 +90,21 @@ export namespace GovernorVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'IsFinal'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFinal: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Rationale'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rationale: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatutesCited'
+     *   display name: 'StatuteCitations'
      */
-    readonly statutesCited: $PropType['string'] | undefined;
+    readonly statuteCitations: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,15 +120,9 @@ export namespace GovernorVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'VerdictId'
+     *   display name: 'VerdictOutcome'
      */
-    readonly verdictId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerdictTimestamp'
-     */
-    readonly verdictTimestamp: $PropType['timestamp'] | undefined;
+    readonly verdictOutcome: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,17 +144,17 @@ export interface GovernorVerdict extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GovernorVerdict';
-  primaryKeyApiName: 'verdictId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GovernorVerdict.ObjectSet;
     props: GovernorVerdict.Props;
     linksType: GovernorVerdict.Links;
     strictProps: GovernorVerdict.StrictProps;
-    requiredProps: 'verdictId';
+    requiredProps: 'entityId';
     apiName: 'GovernorVerdict';
-    description: "The independent governor's decision on a claim — commit, approve, or hold — re-running applicable statutes.";
-    displayName: '裁定 (Governor Verdict)';
+    description: "The independent governor's adjudication of a claim, produced by re-running the cited statutes rather than trusting the advisor's proposal.";
+    displayName: 'Governor Verdict';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +162,37 @@ export interface GovernorVerdict extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      citedProvisions: $ObjectMetadata.Link<TaxStatuteProvision, true>;
-      claim: $ObjectMetadata.Link<ExpenseClaim, false>;
+      governorVerdicts: $ObjectMetadata.Link<ExpenseClaim, false>;
+      verdictRecord: $ObjectMetadata.Link<TaxStatuteProvision, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'verdictId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimId'
+       *   display name: 'AdjudicatedAmount'
        */
-      claimId: $PropertyDef<'string', 'nullable', 'single'>;
+      adjudicatedAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AdjudicatedAt'
+       */
+      adjudicatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +202,15 @@ export interface GovernorVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Decision'
-       */
-      decision: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,21 +226,21 @@ export interface GovernorVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFinal'
+       *   display name: 'OntologyVerificationState'
        */
-      isFinal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Rationale'
+       *   display name: 'RepositoryAnchorId'
        */
-      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatutesCited'
+       *   display name: 'StatuteCitations'
        */
-      statutesCited: $PropertyDef<'string', 'nullable', 'single'>;
+      statuteCitations: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,19 +256,13 @@ export interface GovernorVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerdictId'
+       *   display name: 'VerdictOutcome'
        */
-      verdictId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerdictTimestamp'
-       */
-      verdictTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      verdictOutcome: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.GovernorVerdict';
     status: 'ACTIVE';
-    titleProperty: 'verdictId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +272,7 @@ export const GovernorVerdict = {
   type: 'object',
   apiName: 'GovernorVerdict',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'verdictId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GovernorVerdict',

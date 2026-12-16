@@ -17,31 +17,31 @@ import type {
 
 export namespace ShiwakeHandoff {
   export type PropertyKeys =
-    | 'claimId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'fromActor'
     | 'governanceStatus'
-    | 'handoffId'
-    | 'handoffTimestamp'
-    | 'isRouted'
-    | 'reason'
-    | 'toActor'
+    | 'handoffAt'
+    | 'handoffComplete'
+    | 'handoffRoute'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly claim: $SingleLinkAccessor<ExpenseClaim>;
+    readonly handoffRecords: $SingleLinkAccessor<ExpenseClaim>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +57,15 @@ export namespace ShiwakeHandoff {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FromActor'
+     *   display name: 'ExecutionMode'
      */
-    readonly fromActor: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +75,33 @@ export namespace ShiwakeHandoff {
     /**
      *   property status: active
      *
-     *   display name: 'HandoffId'
+     *   display name: 'HandoffAt'
      */
-    readonly handoffId: $PropType['string'];
+    readonly handoffAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HandoffTimestamp'
+     *   display name: 'HandoffComplete'
      */
-    readonly handoffTimestamp: $PropType['timestamp'] | undefined;
+    readonly handoffComplete: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsRouted'
+     *   display name: 'HandoffRoute'
      */
-    readonly isRouted: $PropType['boolean'] | undefined;
+    readonly handoffRoute: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Reason'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reason: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ToActor'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly toActor: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,17 +135,17 @@ export interface ShiwakeHandoff extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ShiwakeHandoff';
-  primaryKeyApiName: 'handoffId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ShiwakeHandoff.ObjectSet;
     props: ShiwakeHandoff.Props;
     linksType: ShiwakeHandoff.Links;
     strictProps: ShiwakeHandoff.StrictProps;
-    requiredProps: 'handoffId';
+    requiredProps: 'entityId';
     apiName: 'ShiwakeHandoff';
-    description: 'A record of a claim being handed off between actors in the keihi pipeline.';
-    displayName: '私話引継 (Shiwake Handoff Record)';
+    description: 'A governed handoff record transferring a claim between the advisor and the independent governor system.';
+    displayName: 'Shiwake Handoff';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +153,24 @@ export interface ShiwakeHandoff extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      claim: $ObjectMetadata.Link<ExpenseClaim, false>;
+      handoffRecords: $ObjectMetadata.Link<ExpenseClaim, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'handoffId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimId'
+       *   display name: 'CanonicalTargetId'
        */
-      claimId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +186,15 @@ export interface ShiwakeHandoff extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FromActor'
+       *   display name: 'ExecutionMode'
        */
-      fromActor: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +204,33 @@ export interface ShiwakeHandoff extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HandoffId'
+       *   display name: 'HandoffAt'
        */
-      handoffId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      handoffAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HandoffTimestamp'
+       *   display name: 'HandoffComplete'
        */
-      handoffTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      handoffComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsRouted'
+       *   display name: 'HandoffRoute'
        */
-      isRouted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      handoffRoute: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Reason'
+       *   display name: 'OntologyVerificationState'
        */
-      reason: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ToActor'
+       *   display name: 'RepositoryAnchorId'
        */
-      toActor: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +246,7 @@ export interface ShiwakeHandoff extends $ObjectTypeDefinition {
     };
     rid: 'ri.ShiwakeHandoff';
     status: 'ACTIVE';
-    titleProperty: 'handoffId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +256,7 @@ export const ShiwakeHandoff = {
   type: 'object',
   apiName: 'ShiwakeHandoff',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'handoffId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ShiwakeHandoff',
